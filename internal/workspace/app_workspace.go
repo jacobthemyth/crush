@@ -111,6 +111,13 @@ func (w *AppWorkspace) AgentIsSessionBusy(sessionID string) bool {
 	return w.app.AgentCoordinator.IsSessionBusy(sessionID)
 }
 
+func (w *AppWorkspace) AgentRecoverSession(ctx context.Context, sessionID string) error {
+	if w.app.AgentCoordinator == nil {
+		return nil
+	}
+	return w.app.AgentCoordinator.RecoverSession(ctx, sessionID)
+}
+
 func (w *AppWorkspace) AgentModel() AgentModel {
 	if w.app.AgentCoordinator == nil {
 		return AgentModel{}

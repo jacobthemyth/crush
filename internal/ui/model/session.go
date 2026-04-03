@@ -71,6 +71,11 @@ func (m *UI) loadSession(sessionID string) tea.Cmd {
 			return util.ReportError(err)
 		}
 
+		// Recover any incomplete messages from interrupted sessions
+		if recoverErr := m.com.Workspace.AgentRecoverSession(context.Background(), sessionID); recoverErr != nil {
+			slog.Error("Failed to recover session", "session_id", sessionID, "error", recoverErr)
+		}
+
 		sessionFiles, err := m.loadSessionFiles(sessionID)
 		if err != nil {
 			return util.ReportError(err)
