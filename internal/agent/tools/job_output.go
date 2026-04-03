@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"fmt"
 	"strings"
+	"time"
 
 	"charm.land/fantasy"
 	"github.com/charmbracelet/crush/internal/shell"
@@ -46,7 +47,9 @@ func NewJobOutputTool() fantasy.AgentTool {
 			}
 
 			if params.Wait {
-				bgShell.WaitContext(ctx)
+				waitCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
+				defer cancel()
+				bgShell.WaitContext(waitCtx)
 			}
 
 			stdout, stderr, done, err := bgShell.GetOutput()
